@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MGP — Інжиніринг та виробництво котельного обладнання</title>
+<meta name="description" content="MGP (Metal Gas Pro) — повний цикл інжинірингу для енергетичної інфраструктури. Власне виробництво 40 000 м². Консалтинг, проєктування, будівництво, сервіс.">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F5F1;          /* warm off-white */
+    --bg-2:#EDE9E2;        /* cream */
+    --bg-3:#FFFFFF;
+    --ink:#1A1916;         /* almost-black */
+    --ink-2:#2C2A26;
+    --muted:#6B6862;
+    --muted-2:#8E8B83;
+    --line:#D9D4CA;
+    --line-2:#E5E1D8;
+    --orange:#D6580E;      /* tuned brand orange — slightly deeper for light bg */
+    --orange-2:#B9391F;    /* brick from brand guide */
+    --orange-soft:#F4E4D5;
+    --gold:#A8804A;
+    --maxw:1360px;
+    --pad:clamp(20px,4.5vw,72px);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter Tight',sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.5;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    font-feature-settings:"ss01","cv11";
+  }
+  ::selection{background:var(--ink);color:var(--bg)}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;border:0;background:0;color:inherit}
+  img{max-width:100%;display:block}
+
+  .serif{font-family:'Fraunces',serif;font-optical-sizing:auto;letter-spacing:-.02em;line-height:1}
+  .mono{font-family:'JetBrains Mono',monospace;letter-spacing:.02em}
+  .label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);
+  }
+  .label-num{
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--orange);letter-spacing:.22em;
+    display:inline-flex;align-items:center;gap:12px;
+  }
+  .label-num::before{content:"";display:inline-block;width:28px;height:1px;background:var(--orange)}
+
+  /* =========== NAV =========== */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    backdrop-filter:blur(18px) saturate(1.1);-webkit-backdrop-filter:blur(18px) saturate(1.1);
+    background:rgba(247,245,241,.78);
+    border-bottom:1px solid transparent;
+    transition:background .3s,border-color .3s,padding .3s;
+  }
+  .nav.scrolled{background:rgba(247,245,241,.92);border-bottom-color:var(--line)}
+  .nav-inner{
+    max-width:var(--maxw);margin:0 auto;padding:18px var(--pad);
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+  }
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo svg{width:38px;height:auto}
+  .logo-text{font-family:'Fraunces',serif;font-weight:600;font-size:22px;letter-spacing:-.02em;color:var(--ink)}
+  .nav-links{display:flex;gap:4px;align-items:center}
+  .nav-links a{
+    padding:9px 14px;font-size:14px;font-weight:500;color:var(--ink-2);
+    border-radius:999px;transition:color .2s,background .2s;
+  }
+  .nav-links a:hover{color:var(--ink);background:rgba(0,0,0,.04)}
+  .nav-cta{display:flex;align-items:center;gap:14px}
+  .lang{
+    display:flex;align-items:center;gap:2px;font-family:'JetBrains Mono',monospace;
+    font-size:12px;color:var(--muted);
+  }
+  .lang button{padding:6px 6px;color:var(--muted);transition:color .2s;font-weight:500}
+  .lang button.active{color:var(--ink)}
+  .lang button:hover{color:var(--ink)}
+  .lang .sep{color:var(--line)}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 22px;font-size:14px;font-weight:500;letter-spacing:-.005em;
+    background:var(--ink);color:var(--bg);
+    border-radius:999px;
+    transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,box-shadow .3s;
+    box-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04);
+  }
+  .btn:hover{background:#000;transform:translateY(-1px);box-shadow:0 6px 24px rgba(0,0,0,.12)}
+  .btn .arrow{display:inline-block;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+  .btn:hover .arrow{transform:translateX(4px)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+  .btn-ghost:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .btn-orange{background:var(--orange)}
+  .btn-orange:hover{background:#c44e0a}
+
+  .burger{display:none;width:42px;height:42px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:999px;background:transparent}
+  .burger span{width:16px;height:1.5px;background:var(--ink);position:relative}
+  .burger span::before,.burger span::after{content:"";position:absolute;left:0;width:16px;height:1.5px;background:var(--ink)}
+  .burger span::before{top:-5px}.burger span::after{top:5px}
+
+  /* =========== HERO =========== */
+  .hero{
+    position:relative;min-height:100vh;min-height:100svh;
+    display:flex;align-items:center;
+    padding:140px var(--pad) 80px;
+    overflow:hidden;
+    background:var(--bg);
+  }
+  /* layered cinematic light backdrop — like a high-key magazine spread */
+  .hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+  .hero-bg::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse 70% 50% at 85% 30%, rgba(214,88,14,.10), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 10% 90%, rgba(168,128,74,.08), transparent 60%),
+      linear-gradient(180deg, #FAF8F4 0%, #F1ECE3 100%);
+  }
+  .hero-bg::after{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(90deg, rgba(26,25,22,.04) 1px, transparent 1px);
+    background-size:calc(100%/12) 100%;
+    mix-blend-mode:multiply;
+    opacity:.6;
+  }
+  /* grain */
+  .grain{
+    position:absolute;inset:0;z-index:1;pointer-events:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    opacity:.7;mix-blend-mode:multiply;
+  }
+  .hero-content{position:relative;z-index:5;width:100%;max-width:var(--maxw);margin:0 auto}
+
+  .hero-meta{
+    display:grid;grid-template-columns:1fr auto;gap:40px;align-items:start;
+    margin-bottom:60px;
+  }
+  .hero-meta-l{display:flex;gap:48px;flex-wrap:wrap}
+  .hero-meta-item{display:flex;flex-direction:column;gap:6px}
+  .hero-meta-item .v{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ink-2);font-weight:500}
+  .hero-id{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.22em;text-align:right}
+
+  .hero h1{
+    font-family:'Fraunces',serif;
+    font-size:clamp(56px,9vw,140px);
+    line-height:.92;
+    letter-spacing:-.035em;
+    margin-bottom:48px;
+    color:var(--ink);
+    font-weight:400;
+    font-variation-settings:"opsz" 144;
+  }
+  .hero h1 em{
+    font-style:italic;font-weight:300;color:var(--orange);
+    font-variation-settings:"opsz" 9;
+  }
+  .hero h1 .thin{font-weight:300;color:var(--ink-2)}
+
+  .hero-sub{
+    display:grid;grid-template-columns:1.3fr .7fr;gap:80px;align-items:end;
+    padding-top:40px;border-top:1px solid var(--line);
+  }
+  .hero-tag{font-size:clamp(17px,1.4vw,21px);color:var(--ink-2);max-width:560px;font-weight:400;line-height:1.5;letter-spacing:-.005em}
+  .hero-tag b{color:var(--ink);font-weight:600}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+
+  /* hero side credentials column */
+  .hero-creds{
+    position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);
+    display:flex;flex-direction:column;gap:24px;
+    z-index:4;writing-mode:vertical-rl;rotate:180deg;
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.25em;
+    color:var(--muted);text-transform:uppercase;
+  }
+  .hero-creds span{display:flex;align-items:center;gap:12px}
+  .hero-creds span::before{content:"";width:24px;height:1px;background:var(--orange)}
+
+  /* trust strip */
+  .trust{
+    background:var(--ink);color:var(--bg);
+    padding:18px var(--pad);
+    overflow:hidden;
+  }
+  .trust-track{
+    display:flex;gap:64px;align-items:center;
+    font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    white-space:nowrap;animation:scroll-x 40s linear infinite;width:max-content;
+  }
+  .trust-track span{display:flex;align-items:center;gap:64px;color:rgba(247,245,241,.7)}
+  .trust-track span::after{content:"●";color:var(--orange);font-size:8px;margin-left:64px}
+  .trust-track span:hover{color:#fff}
+  @keyframes scroll-x{to{transform:translateX(-50%)}}
+
+  /* =========== SECTION BASE =========== */
+  section{position:relative}
+  .sec{padding:clamp(96px,12vw,180px) var(--pad)}
+  .sec-inner{max-width:var(--maxw);margin:0 auto}
+  .sec-head{display:grid;grid-template-columns:1fr 2fr;gap:80px;margin-bottom:80px;align-items:end}
+  .sec-title{
+    font-family:'Fraunces',serif;font-weight:400;
+    font-size:clamp(40px,5.2vw,80px);line-height:.95;
+    letter-spacing:-.03em;color:var(--ink);
+    font-variation-settings:"opsz" 144;
+  }
+  .sec-title em{font-style:italic;font-weight:300;color:var(--orange);font-variation-settings:"opsz" 9}
+  .sec-title .thin{font-weight:300;color:var(--ink-2)}
+  .sec-lead{font-size:clamp(15px,1.15vw,17px);color:var(--muted);max-width:520px;line-height:1.6;margin-top:24px}
+
+  /* =========== SERVICES — editorial cards =========== */
+  #services{background:var(--bg)}
+  .services-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:24px;
+  }
+  .svc{
+    position:relative;padding:44px;
+    background:var(--bg-3);
+    border:1px solid var(--line-2);
+    border-radius:24px;
+    transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s;
+    overflow:hidden;display:flex;flex-direction:column;gap:32px;
+    min-height:480px;
+  }
+  .svc::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:var(--orange);transform:scaleX(0);transform-origin:left;
+    transition:transform .5s cubic-bezier(.2,.8,.2,1);
+  }
+  .svc:hover{transform:translateY(-4px);box-shadow:0 24px 48px -12px rgba(26,25,22,.12);border-color:var(--line)}
+  .svc:hover::before{transform:scaleX(1)}
+  .svc-top{display:flex;justify-content:space-between;align-items:flex-start}
+  .svc-num{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);letter-spacing:.18em}
+  .svc-icon{width:64px;height:64px;display:flex;align-items:center;justify-content:center;background:var(--bg-2);border-radius:50%;flex-shrink:0}
+  .svc-icon svg{width:30px;height:30px;stroke:var(--ink);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+  .svc:hover .svc-icon svg{stroke:var(--orange)}
+  .svc h3{
+    font-family:'Fraunces',serif;font-size:38px;line-height:1;color:var(--ink);
+    letter-spacing:-.025em;font-weight:400;
+    font-variation-settings:"opsz" 144;
+  }
+  .svc-desc{color:var(--muted);font-size:15px;line-height:1.55;max-width:90%}
+  .svc ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:auto;padding-top:28px;border-top:1px solid var(--line-2)}
+  .svc li{
+    font-size:14px;color:var(--ink-2);padding-left:22px;position:relative;line-height:1.4;font-weight:400;
+  }
+  .svc li::before{content:"";position:absolute;left:0;top:9px;width:10px;height:1.5px;background:var(--orange)}
+  .svc-link{
+    margin-top:24px;font-size:13px;font-weight:500;color:var(--ink);
+    display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
+    border-bottom:1px solid var(--ink);padding-bottom:3px;
+    transition:gap .3s,color .2s,border-color .2s;
+  }
+  .svc:hover .svc-link{gap:14px;color:var(--orange);border-color:var(--orange)}
+
+  /* =========== ADVANTAGES — Bloomberg-style data table feel =========== */
+  #advantages{background:var(--bg-2);position:relative}
+  .adv-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    gap:1px;background:var(--line);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .adv{
+    background:var(--bg-2);padding:48px 36px;
+    display:flex;flex-direction:column;gap:24px;
+    transition:background .3s;min-height:280px;
+  }
+  .adv:hover{background:var(--bg-3)}
+  .adv-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--orange);letter-spacing:.22em}
+  .adv-big{
+    font-family:'Fraunces',serif;font-weight:400;
+    font-size:84px;color:var(--ink);line-height:.9;letter-spacing:-.04em;
+    font-variation-settings:"opsz" 144;
+  }
+  .adv-big sup{font-family:'Inter Tight',sans-serif;font-size:18px;color:var(--muted);font-weight:500;letter-spacing:0;vertical-align:top;margin-left:8px;top:1.2em;position:relative}
+  .adv h4{font-family:'Fraunces',serif;font-weight:500;font-size:22px;color:var(--ink);letter-spacing:-.015em;margin-top:auto}
+  .adv p{font-size:14px;color:var(--muted);line-height:1.55}
+
+  /* =========== ABOUT =========== */
+  #about{background:var(--bg)}
+  .about-wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:64px;align-items:start}
+  .about-text{padding-top:10px}
+  .about-text h2{margin-bottom:36px}
+  .about-text p{font-size:17px;color:var(--ink-2);line-height:1.65;margin-bottom:20px;letter-spacing:-.005em}
+  .about-text p b{color:var(--ink);font-weight:600}
+  .about-quote{
+    font-family:'Fraunces',serif;font-style:italic;font-weight:300;
+    font-size:24px;line-height:1.4;color:var(--ink);
+    padding:32px 0 32px 32px;border-left:2px solid var(--orange);
+    margin:32px 0;letter-spacing:-.015em;
+    font-variation-settings:"opsz" 9;
+  }
+  .about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px;padding-top:36px;border-top:1px solid var(--line)}
+  .about-stat .num{font-family:'Fraunces',serif;font-weight:400;font-size:48px;color:var(--ink);line-height:1;letter-spacing:-.03em;font-variation-settings:"opsz" 144}
+  .about-stat .num .o{color:var(--orange)}
+  .about-stat .lbl{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.18em;text-transform:uppercase;margin-top:10px}
+
+  .about-media{display:flex;flex-direction:column;gap:18px}
+  /* about visual — 16:9 video-ready frame */
+  .about-visual{
+    position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;
+    background:linear-gradient(140deg,#EEE8DD 0%,#D7CEBF 100%);
+    box-shadow:0 32px 64px -16px rgba(26,25,22,.18),0 1px 0 rgba(255,255,255,.55) inset;
+    border:1px solid rgba(255,255,255,.5);
+    min-height:340px;
+  }
+  .about-visual::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse at 20% 35%, rgba(255,255,255,.6), transparent 38%),
+      radial-gradient(ellipse at 78% 28%, rgba(214,88,14,.18), transparent 42%),
+      radial-gradient(ellipse at 62% 78%, rgba(168,128,74,.16), transparent 44%);
+  }
+  .about-visual::after{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(90deg, rgba(255,255,255,.22) 1px, transparent 1px),
+      linear-gradient(0deg, rgba(255,255,255,.18) 1px, transparent 1px);
+    background-size:44px 44px;
+    opacity:.55;
+    mix-blend-mode:soft-light;
+  }
+  .about-visual .play{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2;
+  }
+  .about-visual .play .circle{
+    width:104px;height:104px;border-radius:50%;background:rgba(255,255,255,.94);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 12px 32px rgba(26,25,22,.18);
+    cursor:pointer;transition:transform .3s,background .3s;
+  }
+  .about-visual .play .circle:hover{transform:scale(1.06);background:#fff}
+  .about-visual .play svg{width:28px;height:28px;fill:var(--ink);margin-left:4px}
+  .about-visual .meta{
+    position:absolute;left:24px;bottom:24px;z-index:2;
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink);
+    letter-spacing:.18em;text-transform:uppercase;
+    background:rgba(255,255,255,.9);padding:8px 14px;border-radius:999px;
+  }
+  .about-visual .meta::before{content:"●";color:var(--orange);margin-right:8px}
+  .about-video-note{
+    display:flex;align-items:flex-start;justify-content:space-between;gap:18px;
+    padding:18px 20px;border-radius:18px;background:var(--bg-3);border:1px solid var(--line-2);
+  }
+  .about-video-note strong{
+    display:block;font-size:14px;color:var(--ink);margin-bottom:4px;font-weight:600;
+  }
+  .about-video-note p{font-size:13px;line-height:1.55;color:var(--muted);margin:0}
+  .about-video-ratio{
+    flex-shrink:0;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--orange);
+    letter-spacing:.18em;text-transform:uppercase;padding-top:2px;
+  }
+
+  /* =========== PORTFOLIO =========== */
+  #portfolio{background:var(--bg-2)}
+  .pf-tabs{display:flex;gap:6px;margin-bottom:48px;flex-wrap:wrap;padding:6px;background:var(--bg-3);border:1px solid var(--line-2);border-radius:999px;align-self:flex-start;width:fit-content}
+  .pf-tab{
+    padding:11px 22px;font-size:13px;color:var(--muted);font-weight:500;
+    border-radius:999px;transition:all .25s;
+  }
+  .pf-tab:hover{color:var(--ink)}
+  .pf-tab.active{background:var(--ink);color:var(--bg)}
+
+  .pf-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+  .pf-item{
+    position:relative;overflow:hidden;border-radius:20px;
+    background:var(--bg-3);border:1px solid var(--line-2);
+    cursor:pointer;
+    transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .4s;
+  }
+  .pf-item:nth-child(1){grid-column:span 7;aspect-ratio:16/10}
+  .pf-item:nth-child(2){grid-column:span 5;aspect-ratio:16/10}
+  .pf-item:nth-child(3){grid-column:span 5;aspect-ratio:16/11}
+  .pf-item:nth-child(4){grid-column:span 7;aspect-ratio:16/11}
+  .pf-item:nth-child(5){grid-column:span 6;aspect-ratio:16/9}
+  .pf-item:nth-child(6){grid-column:span 6;aspect-ratio:16/9}
+  .pf-item:hover{transform:translateY(-3px);box-shadow:0 24px 48px -12px rgba(26,25,22,.18)}
+  .pf-bg{
+    position:absolute;inset:0;
+    transition:transform .8s cubic-bezier(.2,.8,.2,1);
+  }
+  .pf-bg.b1{background:url("Images/ІТП.png") center/cover no-repeat}
+  .pf-bg.b2{background:url("Images/КГУ 3Д.png") center/cover no-repeat}
+  .pf-bg.b3{background:url("Images/Котельня 3Д.png") center/cover no-repeat}
+  .pf-bg.b4{background:url("Images/ІТП 2.png") center/cover no-repeat}
+  .pf-bg.b5{background:url("Images/КГУтепломеханіка.png") center/cover no-repeat}
+  .pf-bg.b6{background:url("Images/Котельня 3Д 2.png") center/cover no-repeat}
+  .pf-bg::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse at 30% 70%, rgba(214,88,14,.15), transparent 55%),
+      radial-gradient(ellipse at 70% 30%, rgba(26,25,22,.12), transparent 55%);
+  }
+  .pf-bg::after{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(90deg, rgba(26,25,22,.05) 1px, transparent 1px),
+      linear-gradient(0deg, rgba(26,25,22,.05) 1px, transparent 1px);
+    background-size:32px 32px;
+    mix-blend-mode:multiply;
+  }
+  .pf-item:hover .pf-bg{transform:scale(1.04)}
+  .pf-overlay{
+    position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
+    padding:32px;z-index:2;
+  }
+  .pf-tag{
+    font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.22em;
+    color:var(--ink);text-transform:uppercase;align-self:flex-start;
+    padding:6px 12px;background:rgba(255,255,255,.92);border-radius:999px;font-weight:500;
+    margin-bottom:auto;
+  }
+  .pf-info h4{font-family:'Fraunces',serif;font-weight:500;font-size:28px;color:var(--ink);letter-spacing:-.02em;line-height:1.05}
+  .pf-info p{font-size:13px;color:var(--ink-2);font-family:'JetBrains Mono',monospace;letter-spacing:.05em;margin-top:8px}
+
+  /* =========== CTA BAND =========== */
+  .cta-band{
+    background:var(--ink);color:var(--bg);
+    padding:clamp(80px,10vw,140px) var(--pad);
+    position:relative;overflow:hidden;
+  }
+  .cta-band::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse at 80% 40%, rgba(214,88,14,.25), transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(168,128,74,.12), transparent 50%);
+    pointer-events:none;
+  }
+  .cta-inner{max-width:var(--maxw);margin:0 auto;position:relative;z-index:2;display:grid;grid-template-columns:1.4fr .6fr;gap:60px;align-items:center}
+  .cta-inner h2{
+    font-family:'Fraunces',serif;font-weight:300;
+    font-size:clamp(36px,4.8vw,72px);line-height:1;letter-spacing:-.03em;
+    font-variation-settings:"opsz" 144;
+  }
+  .cta-inner h2 em{font-style:italic;color:var(--orange);font-variation-settings:"opsz" 9}
+  .cta-inner h2 b{font-weight:500;color:var(--bg)}
+  .cta-band .btn{background:var(--orange);box-shadow:0 8px 32px rgba(214,88,14,.4)}
+  .cta-band .btn:hover{background:#ed6a14;box-shadow:0 12px 40px rgba(214,88,14,.5)}
+  .cta-band .btn.btn-ghost{background:transparent;color:var(--bg);border:1px solid rgba(247,245,241,.3);box-shadow:none}
+  .cta-band .btn.btn-ghost:hover{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+  .cta-buttons{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+
+  /* =========== REQUEST =========== */
+  #request{background:var(--bg)}
+  .form-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}
+  .form-left h2{margin-bottom:24px}
+  .form-left p{color:var(--muted);font-size:16px;line-height:1.65;margin-bottom:36px;max-width:440px}
+  .form-checklist{list-style:none;display:flex;flex-direction:column;gap:18px}
+  .form-checklist li{
+    font-size:15px;color:var(--ink-2);padding-left:32px;position:relative;letter-spacing:-.005em;
+  }
+  .form-checklist li::before{
+    content:"";position:absolute;left:0;top:6px;width:18px;height:18px;border-radius:50%;
+    background:var(--orange-soft);
+    border:1.5px solid var(--orange);
+  }
+  .form-checklist li::after{
+    content:"";position:absolute;left:5px;top:11px;width:8px;height:4px;
+    border-left:1.5px solid var(--orange);border-bottom:1.5px solid var(--orange);
+    transform:rotate(-45deg);
+  }
+  .form{
+    background:var(--bg-3);border:1px solid var(--line-2);
+    padding:48px;border-radius:24px;
+    box-shadow:0 1px 2px rgba(0,0,0,.02),0 12px 32px -8px rgba(26,25,22,.06);
+  }
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .field{display:flex;flex-direction:column;gap:8px;position:relative}
+  .field.full{grid-column:1/-1}
+  .field label{
+    font-size:13px;font-weight:500;color:var(--ink);letter-spacing:-.005em;
+  }
+  .field label .req{color:var(--orange);margin-left:2px}
+  .field input,.field select,.field textarea{
+    width:100%;padding:14px 16px;background:var(--bg);
+    border:1px solid var(--line);color:var(--ink);
+    font-family:'Inter Tight',sans-serif;font-size:15px;
+    border-radius:10px;
+    transition:border-color .2s,background .2s,box-shadow .2s;outline:none;
+  }
+  .field input::placeholder,.field textarea::placeholder{color:var(--muted-2)}
+  .field input:focus,.field select:focus,.field textarea:focus{
+    border-color:var(--ink);background:var(--bg-3);
+    box-shadow:0 0 0 4px rgba(26,25,22,.06);
+  }
+  .field textarea{resize:vertical;min-height:130px;font-family:'Inter Tight',sans-serif}
+  .form .btn{margin-top:28px;width:100%;justify-content:center;padding:16px 24px}
+  .form-foot{margin-top:18px;font-size:13px;color:var(--muted);line-height:1.5}
+  .form-foot a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+
+  /* =========== PARTNERS =========== */
+  #partners{background:var(--bg-2)}
+  .partners-row{
+    display:grid;grid-template-columns:repeat(6,1fr);gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:20px;overflow:hidden;
+  }
+  .partner{
+    background:var(--bg-3);padding:40px 24px;
+    display:flex;align-items:center;justify-content:center;
+    aspect-ratio:5/3;
+    transition:background .25s;
+  }
+  .partner:hover{background:var(--bg-2)}
+  .partner span{
+    font-family:'Fraunces',serif;font-weight:500;font-size:22px;color:var(--muted);
+    letter-spacing:-.015em;transition:color .25s;font-variation-settings:"opsz" 144;
+  }
+  .partner:hover span{color:var(--ink)}
+
+  /* =========== CONTACTS =========== */
+  #contacts{background:var(--bg);padding-bottom:0}
+  .contacts-wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line-2);border-radius:24px;overflow:hidden;background:var(--bg-3)}
+  .contacts-info{padding:64px;border-right:1px solid var(--line-2)}
+  .contacts-info h3{
+    font-family:'Fraunces',serif;font-weight:400;font-size:36px;
+    line-height:1;color:var(--ink);margin-bottom:48px;letter-spacing:-.025em;
+    font-variation-settings:"opsz" 144;
+  }
+  .contacts-info h3 em{font-style:italic;color:var(--orange);font-variation-settings:"opsz" 9}
+  .ci-row{display:flex;flex-direction:column;gap:8px;padding:24px 0;border-bottom:1px solid var(--line-2)}
+  .ci-row:first-of-type{padding-top:0}
+  .ci-row:last-of-type{border-bottom:0;padding-bottom:0}
+  .ci-row .label{display:flex;align-items:center;gap:10px}
+  .ci-row .val{font-size:18px;color:var(--ink);font-weight:500;letter-spacing:-.01em}
+  .ci-row .val a{transition:color .2s}
+  .ci-row .val a:hover{color:var(--orange)}
+
+  .map-frame{
+    position:relative;background:linear-gradient(135deg,#EFE9DD,#D9D0BC);
+    min-height:520px;overflow:hidden;
+  }
+  .map-frame::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(90deg, rgba(26,25,22,.06) 1px, transparent 1px),
+      linear-gradient(0deg, rgba(26,25,22,.06) 1px, transparent 1px);
+    background-size:32px 32px;
+  }
+  .map-frame::after{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse at center, transparent 0%, rgba(217,208,188,.5) 100%);
+  }
+  .pin{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;
+  }
+  .pin .ring{
+    width:24px;height:24px;border-radius:50%;background:var(--orange);
+    box-shadow:0 0 0 6px rgba(214,88,14,.18),0 0 0 12px rgba(214,88,14,.08);
+    animation:pulse-ring 2.4s ease-out infinite;
+  }
+  @keyframes pulse-ring{
+    0%{box-shadow:0 0 0 0 rgba(214,88,14,.4),0 0 0 0 rgba(214,88,14,.2)}
+    70%{box-shadow:0 0 0 18px rgba(214,88,14,0),0 0 0 36px rgba(214,88,14,0)}
+    100%{box-shadow:0 0 0 0 rgba(214,88,14,0),0 0 0 0 rgba(214,88,14,0)}
+  }
+  .pin .lbl{
+    background:#fff;color:var(--ink);padding:8px 16px;border-radius:999px;
+    font-size:13px;font-weight:500;letter-spacing:-.005em;
+    box-shadow:0 4px 12px rgba(26,25,22,.1);
+  }
+  .map-coords{
+    position:absolute;top:24px;left:24px;
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);
+    letter-spacing:.15em;background:rgba(255,255,255,.85);padding:12px 16px;border-radius:12px;
+    backdrop-filter:blur(8px);
+  }
+  .map-coords div{display:flex;justify-content:space-between;gap:16px}
+  .map-coords div + div{margin-top:4px}
+  .map-coords .lab{color:var(--muted)}
+  .map-coords .v{color:var(--ink);font-weight:500}
+
+  /* =========== FOOTER =========== */
+  footer{background:var(--ink);color:var(--bg);padding:80px var(--pad) 28px}
+  .footer-inner{max-width:var(--maxw);margin:0 auto}
+  .footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:48px;padding-bottom:56px;border-bottom:1px solid rgba(247,245,241,.12)}
+  .footer-brand .logo-text{color:var(--bg)}
+  .footer-brand p{font-size:14px;color:rgba(247,245,241,.6);line-height:1.6;margin-top:20px;max-width:280px}
+  .footer-col h5{
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.22em;
+    text-transform:uppercase;color:rgba(247,245,241,.5);margin-bottom:20px;font-weight:500;
+  }
+  .footer-col a{display:block;font-size:14px;color:rgba(247,245,241,.85);padding:6px 0;transition:color .2s}
+  .footer-col a:hover{color:var(--orange)}
+  .footer-bot{display:flex;justify-content:space-between;padding-top:28px;font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(247,245,241,.4);letter-spacing:.1em;flex-wrap:wrap;gap:12px}
+  .footer-bot a:hover{color:var(--orange)}
+  .footer-soc{display:flex;gap:8px;margin-top:24px}
+  .footer-soc a{width:40px;height:40px;border-radius:50%;border:1px solid rgba(247,245,241,.18);display:flex;align-items:center;justify-content:center;transition:all .25s;color:rgba(247,245,241,.7)}
+  .footer-soc a:hover{border-color:var(--orange);background:var(--orange);color:var(--ink)}
+  .footer-soc svg{width:15px;height:15px;fill:currentColor}
+
+  /* floating CTA */
+  .float-call{
+    position:fixed;bottom:28px;right:28px;z-index:90;
+    display:flex;align-items:center;gap:0;
+    background:var(--ink);color:var(--bg);
+    padding:14px 14px 14px 18px;border-radius:999px;
+    box-shadow:0 12px 32px rgba(26,25,22,.18),0 0 0 0 rgba(214,88,14,.4);
+    transition:transform .25s,box-shadow .25s,gap .3s;
+    font-size:13px;font-weight:500;letter-spacing:-.005em;
+    overflow:hidden;
+  }
+  .float-call:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(26,25,22,.25);gap:10px}
+  .float-call .text{max-width:0;opacity:0;white-space:nowrap;transition:max-width .35s,opacity .25s,margin-right .35s}
+  .float-call:hover .text{max-width:140px;opacity:1;margin-right:6px}
+  .float-call .ic{width:38px;height:38px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .float-call .ic svg{width:18px;height:18px;fill:var(--bg)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:translateY(0)}
+
+  /* responsive */
+  @media (max-width:1100px){
+    .nav-links{display:none}
+    .burger{display:flex}
+    .hero-creds{display:none}
+    .hero-meta{grid-template-columns:1fr}
+    .hero-id{text-align:left}
+    .hero-sub{grid-template-columns:1fr;gap:32px}
+    .hero-cta{justify-content:flex-start}
+    .sec-head{grid-template-columns:1fr;gap:24px}
+    .services-grid{grid-template-columns:1fr}
+    .adv-grid{grid-template-columns:repeat(2,1fr)}
+    .about-wrap{grid-template-columns:1fr;gap:40px}
+    .about-media{order:-1}
+    .pf-grid{grid-template-columns:repeat(6,1fr);gap:14px}
+    .pf-item:nth-child(n){grid-column:span 6;aspect-ratio:16/10}
+    .pf-item:nth-child(2n){grid-column:span 3;aspect-ratio:1/1}
+    .pf-item:nth-child(2n+1){grid-column:span 3;aspect-ratio:1/1}
+    .pf-item:nth-child(1){grid-column:span 6;aspect-ratio:16/9}
+    .form-wrap{grid-template-columns:1fr;gap:56px}
+    .partners-row{grid-template-columns:repeat(3,1fr)}
+    .contacts-wrap{grid-template-columns:1fr}
+    .contacts-info{border-right:0;border-bottom:1px solid var(--line-2);padding:48px}
+    .cta-inner{grid-template-columns:1fr;gap:32px}
+    .cta-buttons{justify-content:flex-start}
+    .footer-top{grid-template-columns:1fr 1fr;gap:36px}
+  }
+  @media (max-width:640px){
+    .hero-meta-l{gap:24px}
+    .adv-grid{grid-template-columns:1fr}
+    .form-grid{grid-template-columns:1fr}
+    .form{padding:28px}
+    .partners-row{grid-template-columns:repeat(2,1fr)}
+    .about-stats{grid-template-columns:1fr 1fr;gap:24px}
+    .contacts-info{padding:32px}
+    .footer-top{grid-template-columns:1fr;gap:32px}
+    .float-call .text{display:none}
+    .float-call:hover .text{display:none}
+    .float-call{padding:10px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== NAV ========== -->
+<nav class="nav scrolled" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo" aria-label="MGP Home">
+      <svg viewBox="0 0 100 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 35 Q 20 5, 35 30 T 65 25 T 95 30" stroke="#D6580E" stroke-width="6" stroke-linecap="round" fill="none"></path>
+        <path d="M5 42 Q 20 12, 35 37 T 65 32 T 95 37" stroke="#B9391F" stroke-width="6" stroke-linecap="round" fill="none" opacity=".75"></path>
+      </svg>
+      <span class="logo-text">MGP</span>
+    </a>
+    <div class="nav-links">
+      <a href="#services">Послуги</a>
+      <a href="#advantages">Переваги</a>
+      <a href="#about">Про компанію</a>
+      <a href="#portfolio">Портфоліо</a>
+      <a href="#partners">Партнери</a>
+      <a href="#contacts">Контакти</a>
+    </div>
+    <div class="nav-cta">
+      <div class="lang">
+        <button class="active">UA</button><span class="sep">/</span><button class="">EN</button>
+      </div>
+      <a href="#request" class="btn">Замовити дзвінок <span class="arrow">→</span></a>
+      <button class="burger" aria-label="Menu"><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<header class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="grain"></div>
+
+  <div class="hero-creds">
+    <span>Сертифікація · СС1 / СС2 / СС3</span>
+    <span>Власне виробництво · 40 000 м²</span>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-meta">
+      <div class="hero-meta-l">
+        <div class="hero-meta-item"><span class="label">Cектор</span><span class="v">Інжиніринг · Енергетика</span></div>
+        <div class="hero-meta-item"><span class="label">Цикл</span><span class="v">Від ідеї до експлуатації</span></div>
+        <div class="hero-meta-item"><span class="label">Київ</span><span class="v">Центральний офіс · 2026</span></div>
+      </div>
+      <div class="hero-id">MGP · No. 00.01<br>Metal Gas Pro</div>
+    </div>
+
+    <h1 class="serif">
+      Інженерна<br>
+      інфраструктура,<br>
+      <em>побудована точно.</em>
+    </h1>
+
+    <div class="hero-sub">
+      <p class="hero-tag">
+        <b>MGP — Metal Gas Pro.</b> Власне виробництво котельного обладнання та повний комплекс інжинірингу: консалтинг, проєктування, будівництво й сервіс інженерних систем для промислових та комерційних об'єктів.
+      </p>
+      <div class="hero-cta">
+        <a href="#request" class="btn btn-orange">Залишити запит <span class="arrow">→</span></a>
+        <a href="#portfolio" class="btn btn-ghost">Портфоліо</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ========== TRUST STRIP ========== -->
+<div class="trust" aria-hidden="true">
+  <div class="trust-track">
+    <span>Енергоефективність</span>
+    <span>Власне виробництво · 40 000 м²</span>
+    <span>Повний цикл реалізації</span>
+    <span>Чіткі терміни та бюджет</span>
+    <span>Промислові котельні</span>
+    <span>Сервісне обслуговування 24/7</span>
+    <span>Класи СС1 / СС2 / СС3</span>
+    <span>Енергоефективність</span>
+    <span>Власне виробництво · 40 000 м²</span>
+    <span>Повний цикл реалізації</span>
+    <span>Чіткі терміни та бюджет</span>
+    <span>Промислові котельні</span>
+    <span>Сервісне обслуговування 24/7</span>
+    <span>Класи СС1 / СС2 / СС3</span>
+  </div>
+</div>
+
+<!-- ========== SERVICES ========== -->
+<section class="sec" id="services">
+  <div class="sec-inner">
+    <div class="sec-head reveal in">
+      <div>
+        <span class="label-num">01 — Послуги</span>
+      </div>
+      <div>
+        <h2 class="sec-title">Чотири напрями.<br><em>Один підрядник.</em></h2>
+        <p class="sec-lead">Від оцінки об'єкта й передпроєктних рішень до пусконалагоджувальних робіт та сервісу інженерних мереж. Без посередників — повна відповідальність за результат на одному контракті.</p>
+      </div>
+    </div>
+
+    <div class="services-grid">
+      <article class="svc reveal in">
+        <div class="svc-top">
+          <span class="svc-num">01 / Консалтинг</span>
+          <div class="svc-icon">
+            <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"></circle><path d="M11 16 L 14.5 19.5 L 21 13"></path></svg>
+          </div>
+        </div>
+        <div>
+          <h3>Консалтинг</h3>
+          <p class="svc-desc" style="margin-top:14px">Експертна оцінка об'єкта, передпроєктні рішення та підбір енергоефективного обладнання під реальні параметри.</p>
+        </div>
+        <ul>
+          <li>Оцінка об'єкта будівництва</li>
+          <li>Консультації щодо перед проєктних рішень</li>
+          <li>Підбір енергоефективного обладнання</li>
+          <li>Розроблення специфікації на обладнання та матеріали</li>
+          <li>Складання бюджету реалізації проєкту об'єкту будівництва</li>
+        </ul>
+        <a href="#request" class="svc-link">Отримати консультацію <span>→</span></a>
+      </article>
+
+      <article class="svc reveal in">
+        <div class="svc-top">
+          <span class="svc-num">02 / Проєктування</span>
+          <div class="svc-icon">
+            <svg viewBox="0 0 32 32"><rect x="5" y="6" width="22" height="20" rx="1"></rect><path d="M5 12 L 27 12 M 11 12 L 11 26 M 17 12 L 17 26 M 23 12 L 23 26"></path></svg>
+          </div>
+        </div>
+        <div>
+          <h3>Проєктування</h3>
+          <p class="svc-desc" style="margin-top:14px">Повний пакет проєктно-кошторисної документації для об'єктів усіх класів наслідків з експертизою та реєстрацією.</p>
+        </div>
+        <ul>
+          <li>Проєктно-кошторисна документація (СС1, СС2, СС3): генплан, АБР, тепломеханіка, автоматизація, теплові мережі, електропостачання, ОВіК, ВК, газопостачання, пожежні системи, блискавкозахист, ОВД, ПОБ, ЦЗ, ідентифікація ОПН</li>
+          <li>Виконання топографічно-геодезичних і геологічних вишукувань</li>
+          <li>Погодження проєкту в суміжних організаціях</li>
+          <li>Проходження експертизи проєктно-кошторисної документації</li>
+          <li>Реєстрація проєктної документації</li>
+        </ul>
+        <p class="svc-desc" style="margin-top:12px;max-width:100%">7 кроків реалізації вашого проєкту: 1) збір та аналіз даних, технічне завдання; 2) створення та узгодження ескізів; 3) розробка та експертиза будівельного проєкту; 4) розрахунок матеріалів і підбір техніки; 5) комплектація та виконання будівельно-монтажних робіт; 6) комплекс пусконалагоджувальних робіт; 7) введення об'єкту в експлуатацію.</p>
+        <a href="#request" class="svc-link">Замовити проєкт <span>→</span></a>
+      </article>
+
+      <article class="svc reveal in">
+        <div class="svc-top">
+          <span class="svc-num">03 / Будівництво</span>
+          <div class="svc-icon">
+            <svg viewBox="0 0 32 32"><path d="M4 27 L 16 7 L 28 27 Z"></path><path d="M11 19 L 21 19 M 8 24 L 24 24"></path><circle cx="16" cy="14" r="1.5"></circle></svg>
+          </div>
+        </div>
+        <div>
+          <h3>Будівництво</h3>
+          <p class="svc-desc" style="margin-top:14px">Будівельно-монтажні та пусконалагоджувальні роботи на об'єкті — з повною комплектацією та введенням в експлуатацію.</p>
+        </div>
+        <ul>
+          <li>Супровід отримання дозволу на будівництво</li>
+          <li>Комплектація об'єкта матеріалами та обладнанням</li>
+          <li>Будівельно-монтажні роботи</li>
+          <li>Пусконалагоджувальні роботи</li>
+          <li>Введення об'єкта в експлуатацію</li>
+        </ul>
+        <a href="#request" class="svc-link">Розрахувати об'єкт <span>→</span></a>
+      </article>
+
+      <article class="svc reveal in">
+        <div class="svc-top">
+          <span class="svc-num">04 / Сервіс</span>
+          <div class="svc-icon">
+            <svg viewBox="0 0 32 32"><path d="M25 16 a9 9 0 1 1 -5 -8"></path><path d="M25 7 L 25 12 L 30 12"></path><circle cx="16" cy="16" r="2"></circle></svg>
+          </div>
+        </div>
+        <div>
+          <h3>Сервіс</h3>
+          <p class="svc-desc" style="margin-top:14px">Сервісне обслуговування інженерних мереж та обладнання з диспетчеризацією, діагностикою й автоматизацією.</p>
+        </div>
+        <ul>
+          <li>Сервісне обслуговування інженерних мереж</li>
+          <li>Пусконалагоджувальні роботи</li>
+          <li>Діагностика та ремонт обладнання</li>
+          <li>Автоматизація та диспетчеризація</li>
+          <li>Обслуговування промислових та побутових котелень</li>
+        </ul>
+        <a href="#request" class="svc-link">Підключити сервіс <span>→</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ADVANTAGES ========== -->
+<section class="sec" id="advantages">
+  <div class="sec-inner">
+    <div class="sec-head reveal in">
+      <div><span class="label-num">02 — Переваги</span></div>
+      <div>
+        <h2 class="sec-title">Чому крупний бізнес<br>обирає <em>MGP.</em></h2>
+        <p class="sec-lead">Ми не посередники. Проєктуємо, виробляємо, будуємо й обслуговуємо на одній відповідальності, в одному графіку, в одному бюджеті — це і є наша різниця.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-inner">
+    <div class="adv-grid">
+      <div class="adv reveal in">
+        <span class="adv-num">КАПАЦИТЕТ</span>
+        <div class="adv-big">40<sup>тис м²</sup></div>
+        <h4>Виробничі потужності</h4>
+        <p>Власне виробництво котельного обладнання з повним технологічним циклом — від металообробки до тестування.</p>
+      </div>
+      <div class="adv reveal in">
+        <span class="adv-num">ВІДПОВІДАЛЬНІСТЬ</span>
+        <div class="adv-big">100<sup>%</sup></div>
+        <h4>Комплексний підхід</h4>
+        <p>Від концепції — до експлуатації. Без розривів між субпідрядниками й втрати якості на стиках етапів.</p>
+      </div>
+      <div class="adv reveal in">
+        <span class="adv-num">ГНУЧКІСТЬ</span>
+        <div class="adv-big">∞<sup>SKU</sup></div>
+        <h4>Індивідуальні рішення</h4>
+        <p>Кожен проєкт — інженерна задача під унікальні параметри. Ніяких типових шаблонів, тільки розрахунок.</p>
+      </div>
+      <div class="adv reveal in">
+        <span class="adv-num">ДИСЦИПЛІНА</span>
+        <div class="adv-big">±0<sup>днів</sup></div>
+        <h4>Терміни та бюджет</h4>
+        <p>Чітке дотримання графіка реалізації та фіксованого бюджету. Прозорий звіт на кожному етапі робіт.</p>
+      </div>
+      <div class="adv reveal in">
+        <span class="adv-num">МАСШТАБ</span>
+        <div class="adv-big">3<sup>СС</sup></div>
+        <h4>Усі класи наслідків</h4>
+        <p>Документація для об'єктів СС1, СС2 та СС3 — від побутових систем до промислових енергетичних вузлів.</p>
+      </div>
+      <div class="adv reveal in">
+        <span class="adv-num">ПІДТРИМКА</span>
+        <div class="adv-big">24<sup>/7</sup></div>
+        <h4>Сервіс та диспетчеризація</h4>
+        <p>Автоматизація, дистанційний моніторинг та цілодобова сервісна підтримка інженерних мереж клієнтів.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ABOUT ========== -->
+<section class="sec" id="about">
+  <div class="sec-inner">
+    <div class="sec-head reveal in">
+      <div><span class="label-num">03 — Про компанію</span></div>
+      <div><h2 class="sec-title">Інженерна<br><em>експертиза.</em></h2></div>
+    </div>
+
+    <div class="about-wrap">
+      <div class="about-text reveal in">
+        <p>
+          <b>MGP</b> — компанія з власним виробництвом котельного обладнання, яка надає інжинірингові послуги в будівництві. Ми виконуємо повний комплекс робіт: <b>консалтинг, проєктування, будівництво та технічне обслуговування</b> інженерних систем.
+        </p>
+        <p>
+          Сервісне обслуговування інженерних мереж та обладнання — наша операційна основа. Ми супроводжуємо об'єкт після здачі та гарантуємо стабільну роботу систем теплопостачання, газопостачання й автоматизованих котелень протягом усього життєвого циклу.
+        </p>
+
+        <blockquote class="about-quote">
+          Наша мета — забезпечити ефективність, надійність та енергоефективність інженерних систем кожного клієнта.
+        </blockquote>
+
+        <div class="about-stats">
+          <div class="about-stat">
+            <div class="num">40<span class="o">k</span></div>
+            <div class="lbl">м² виробництва</div>
+          </div>
+          <div class="about-stat">
+            <div class="num">04</div>
+            <div class="lbl">напрями послуг</div>
+          </div>
+          <div class="about-stat">
+            <div class="num">∞</div>
+            <div class="lbl">індивідуальних рішень</div>
+          </div>
+        </div>
+
+        <a href="#request" class="btn" style="margin-top:48px">Залишити запит <span class="arrow">→</span></a>
+      </div>
+
+      <div class="about-media reveal in">
+        <div class="about-visual">
+          <div class="play">
+            <div class="circle" role="button" aria-label="Play company video">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+            </div>
+          </div>
+          <div class="meta">MGP · Виробництво · 2026</div>
+        </div>
+        <div class="about-video-note">
+          <div>
+            <strong>Блок під відео 16:9</strong>
+            <p>Секція вже підготовлена під горизонтальне іміджеве відео про виробництво, процеси або об'єкти компанії без додаткової переробки верстки.</p>
+          </div>
+          <div class="about-video-ratio">16:9</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PORTFOLIO ========== -->
+<section class="sec" id="portfolio">
+  <div class="sec-inner">
+    <div class="sec-head reveal in">
+      <div><span class="label-num">04 — Портфоліо</span></div>
+      <div>
+        <h2 class="sec-title">Реалізовані<br><em>об'єкти.</em></h2>
+        <p class="sec-lead">Блочно-модульні рішення для теплопостачання, газопостачання та промислових котелень. Кожен проєкт — від документації до введення в експлуатацію.</p>
+      </div>
+    </div>
+
+    <div class="pf-tabs reveal in">
+      <button class="pf-tab active" data-cat="all">Усі проєкти</button>
+      <button class="pf-tab" data-cat="heat">Теплопостачання</button>
+      <button class="pf-tab" data-cat="gas">Газопостачання</button>
+      <button class="pf-tab" data-cat="boiler">Котельні</button>
+    </div>
+
+    <div class="pf-grid reveal in" id="pfGrid">
+      <div class="pf-item" data-cat="heat" style="">
+        <div class="pf-bg b1"></div>
+        <div class="pf-overlay"></div>
+      </div>
+      <div class="pf-item" data-cat="gas" style="">
+        <div class="pf-bg b2"></div>
+        <div class="pf-overlay"></div>
+      </div>
+      <div class="pf-item" data-cat="boiler" style="">
+        <div class="pf-bg b3"></div>
+        <div class="pf-overlay"></div>
+      </div>
+      <div class="pf-item" data-cat="heat" style="">
+        <div class="pf-bg b4"></div>
+        <div class="pf-overlay"></div>
+      </div>
+      <div class="pf-item" data-cat="gas" style="">
+        <div class="pf-bg b5"></div>
+        <div class="pf-overlay"></div>
+      </div>
+      <div class="pf-item" data-cat="boiler" style="">
+        <div class="pf-bg b6"></div>
+        <div class="pf-overlay"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA BAND ========== -->
+<section class="cta-band">
+  <div class="cta-inner reveal in">
+    <h2><b>Маєте складний об'єкт</b><br>і потрібен <em>один підрядник</em><br>на повний цикл?</h2>
+    <div class="cta-buttons">
+      <a href="#request" class="btn">Обговорити проєкт <span class="arrow">→</span></a>
+      <a href="tel:+380998292144" class="btn btn-ghost">099 829 21 44</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== REQUEST ========== -->
+<section class="sec" id="request">
+  <div class="sec-inner">
+    <div class="form-wrap">
+      <div class="form-left reveal in">
+        <span class="label-num" style="margin-bottom:24px;display:inline-flex">05 — Залишити запит</span>
+        <h2 class="sec-title">Попередній<br><em>розрахунок</em></h2>
+        <p>Залиште коротку інформацію про об'єкт. Інженер MGP зв'яжеться з вами протягом одного робочого дня та підготує попередню оцінку безкоштовно.</p>
+        <ul class="form-checklist">
+          <li>Аналіз технічного завдання</li>
+          <li>Підбір обладнання та схеми</li>
+          <li>Орієнтовний бюджет та строки реалізації</li>
+          <li>Дорожня карта проєкту</li>
+        </ul>
+      </div>
+
+      <form class="form reveal in" onsubmit="event.preventDefault(); const b = this.querySelector('button[type=submit]'); b.textContent = 'Запит надіслано ✓'; b.style.background = 'var(--orange-2)';">
+        <div class="form-grid">
+          <div class="field">
+            <label>Ім'я <span class="req">*</span></label>
+            <input type="text" required="" placeholder="Як до вас звертатись">
+          </div>
+          <div class="field">
+            <label>Компанія</label>
+            <input type="text" placeholder="Назва вашої компанії">
+          </div>
+          <div class="field">
+            <label>Телефон <span class="req">*</span></label>
+            <input type="tel" required="" placeholder="+380">
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input type="email" placeholder="you@company.com">
+          </div>
+          <div class="field full">
+            <label>Тип послуги</label>
+            <select>
+              <option>Комплексне рішення (повний цикл)</option>
+              <option>Консалтинг</option>
+              <option>Проєктування</option>
+              <option>Будівництво</option>
+              <option>Сервіс</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label>Опис об'єкта / задачі</label>
+            <textarea placeholder="Тип об&#39;єкта, потужність, локація, терміни — будь-яка інформація допоможе підготувати точну пропозицію"></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-orange">Надіслати запит <span class="arrow">→</span></button>
+        <div class="form-foot">Надсилаючи форму, ви погоджуєтесь з <a href="#">обробкою персональних даних</a>. Ваші дані не передаються третім сторонам.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PARTNERS ========== -->
+<section class="sec" id="partners">
+  <div class="sec-inner">
+    <div class="sec-head reveal in">
+      <div><span class="label-num">06 — Партнери</span></div>
+      <div><h2 class="sec-title">Технологічні<br><em>альянси.</em></h2></div>
+    </div>
+    <div class="partners-row reveal in">
+      <div class="partner"><span>Bosch</span></div>
+      <div class="partner"><span>Viessmann</span></div>
+      <div class="partner"><span>Buderus</span></div>
+      <div class="partner"><span>Wilo</span></div>
+      <div class="partner"><span>Grundfos</span></div>
+      <div class="partner"><span>Siemens</span></div>
+      <div class="partner"><span>Honeywell</span></div>
+      <div class="partner"><span>Danfoss</span></div>
+      <div class="partner"><span>ABB</span></div>
+      <div class="partner"><span>Schneider</span></div>
+      <div class="partner"><span>Riello</span></div>
+      <div class="partner"><span>Weishaupt</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACTS ========== -->
+<section class="sec" id="contacts">
+  <div class="sec-inner">
+    <div class="sec-head reveal in">
+      <div><span class="label-num">07 — Контакти</span></div>
+      <div><h2 class="sec-title">Зв'язатися<br>з <em>MGP.</em></h2></div>
+    </div>
+
+    <div class="contacts-wrap reveal in">
+      <div class="contacts-info">
+        <h3>Київ ·<br><em>Центральний офіс</em></h3>
+        <div class="ci-row">
+          <span class="label">Адреса</span>
+          <span class="val">01019, м. Київ, вул. Госпітальна, буд. 4-А</span>
+        </div>
+        <div class="ci-row">
+          <span class="label">Email</span>
+          <span class="val"><a href="mailto:info@metalgaspro.com.ua">info@metalgaspro.com.ua</a></span>
+        </div>
+        <div class="ci-row">
+          <span class="label">Телефон</span>
+          <span class="val"><a href="tel:+380998292144">+38 (099) 829 21 44</a></span>
+        </div>
+        <div class="ci-row">
+          <span class="label">Графік</span>
+          <span class="val">Пн – Пт · 9:00 – 18:00</span>
+        </div>
+        <a href="#request" class="btn btn-orange" style="margin-top:32px">Залишити запит <span class="arrow">→</span></a>
+      </div>
+
+      <div class="map-frame">
+        <div class="map-coords">
+          <div><span class="lab">Lat</span><span class="v">50.4377° N</span></div>
+          <div><span class="lab">Lng</span><span class="v">30.5276° E</span></div>
+          <div style="color:var(--orange);margin-top:6px">MGP · Headquarters</div>
+        </div>
+        <div class="pin">
+          <span class="ring"></span>
+          <span class="lbl">Госпітальна 4-А</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#top" class="logo">
+          <svg viewBox="0 0 100 60" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:42px">
+            <path d="M5 35 Q 20 5, 35 30 T 65 25 T 95 30" stroke="#D6580E" stroke-width="6" stroke-linecap="round" fill="none"></path>
+            <path d="M5 42 Q 20 12, 35 37 T 65 32 T 95 37" stroke="#B9391F" stroke-width="6" stroke-linecap="round" fill="none" opacity=".75"></path>
+          </svg>
+          <span class="logo-text" style="font-size:24px">MGP</span>
+        </a>
+        <p>Metal Gas Pro. Інжиніринг та виробництво котельного обладнання. Повний цикл — від ідеї до експлуатації.</p>
+        <div class="footer-soc">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.6l.4-4h-4V6.3c0-.9.2-1.3 1.1-1.3H18V0h-3.8C10.5 0 9 1.7 9 4.7V8z"></path></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M19 0H5C2.2 0 0 2.2 0 5v14c0 2.8 2.2 5 5 5h14c2.8 0 5-2.2 5-5V5c0-2.8-2.2-5-5-5zM8 19H5V8h3v11zM6.5 6.7C5.5 6.7 4.7 5.9 4.7 5s.8-1.7 1.8-1.7S8.3 4 8.3 5s-.8 1.7-1.8 1.7zM20 19h-3v-5.6c0-1.4-.5-2.4-1.7-2.4-.9 0-1.5.6-1.7 1.2-.1.2-.1.5-.1.8V19h-3V8h3v1.3c.4-.6 1.1-1.5 2.7-1.5 2 0 3.5 1.3 3.5 4.1V19z"></path></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2c-.3-1-1-1.8-2-2C19.6 3.8 12 3.8 12 3.8s-7.6 0-9.5.5c-1 .2-1.7 1-2 2C0 8.1 0 12 0 12s0 3.9.5 5.8c.3 1 1 1.8 2 2 1.9.5 9.5.5 9.5.5s7.6 0 9.5-.5c1-.3 1.7-1 2-2 .5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.4 3.6-6.4 3.6z"></path></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Послуги</h5>
+        <a href="#services">Консалтинг</a>
+        <a href="#services">Проєктування</a>
+        <a href="#services">Будівництво</a>
+        <a href="#services">Сервіс</a>
+      </div>
+      <div class="footer-col">
+        <h5>Компанія</h5>
+        <a href="#about">Про MGP</a>
+        <a href="#portfolio">Портфоліо</a>
+        <a href="#advantages">Переваги</a>
+        <a href="#partners">Партнери</a>
+      </div>
+      <div class="footer-col">
+        <h5>Контакти</h5>
+        <a href="tel:+380998292144">+38 099 829 21 44</a>
+        <a href="mailto:info@metalgaspro.com.ua">info@metalgaspro.com.ua</a>
+        <a href="#contacts">Київ, Госпітальна 4-А</a>
+        <a href="#contacts">Пн – Пт · 9:00 – 18:00</a>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <span>© 2026 MGP · Metal Gas Pro · Усі права захищено</span>
+      <span>Дизайн — LKDM<span style="color:var(--orange)"> ●</span></span>
+    </div>
+  </div>
+</footer>
+
+<a href="tel:+380998292144" class="float-call" aria-label="Call us">
+  <span class="text">Замовити дзвінок</span>
+  <span class="ic"><svg viewBox="0 0 24 24"><path d="M20 15.5c-1.2 0-2.5-.2-3.6-.6-.3-.1-.7 0-1 .2l-2.2 2.2c-2.8-1.4-5.1-3.7-6.6-6.6l2.2-2.2c.3-.3.4-.7.2-1-.3-1.1-.5-2.4-.5-3.6 0-.6-.4-1-1-1H4c-.6 0-1 .4-1 1 0 9.4 7.6 17 17 17 .6 0 1-.4 1-1v-3.5c0-.5-.4-.9-1-.9z"></path></svg></span>
+</a>
+
+<script>
+  // reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }});
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // nav background on scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll',()=>{
+    if(window.scrollY > 40) nav.classList.add('scrolled'); else nav.classList.remove('scrolled');
+  });
+
+  // portfolio filter
+  document.querySelectorAll('.pf-tab').forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      document.querySelectorAll('.pf-tab').forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+      const cat = tab.dataset.cat;
+      document.querySelectorAll('.pf-item').forEach(item=>{
+        if(cat==='all' || item.dataset.cat===cat){ item.style.display=''; }
+        else { item.style.display='none'; }
+      });
+    });
+  });
+
+  // lang toggle (visual)
+  document.querySelectorAll('.lang button').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('.lang button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+    });
+  });
+</script>
+
+
+</body></html>
